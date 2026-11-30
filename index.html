@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d19">
+
+  <title>Ascella | A Birthday Dedication</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #080d19;
+      color: #f3f0e8;
+      font-family: Georgia, serif;
+      overflow-x: hidden;
+    }
+
+    .stars {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      opacity: .45;
+      background-image:
+        radial-gradient(1px 1px at 10% 20%, #fff, transparent),
+        radial-gradient(1px 1px at 80% 30%, #fff, transparent),
+        radial-gradient(2px 2px at 45% 75%, #fff, transparent),
+        radial-gradient(1px 1px at 70% 85%, #fff, transparent),
+        radial-gradient(1px 1px at 25% 60%, #fff, transparent);
+      background-size: 250px 250px;
+    }
+
+    nav {
+      width: min(1100px, 90%);
+      margin: auto;
+      padding: 26px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #ffffff18;
+    }
+
+    .brand {
+      font: 12px Arial, sans-serif;
+      letter-spacing: 3px;
+      color: #d7bd8c;
+    }
+
+    .nav-label {
+      font: 10px Arial, sans-serif;
+      letter-spacing: 2px;
+      color: #9299a8;
+    }
+
+    .hero {
+      min-height: 82vh;
+      width: min(900px, 90%);
+      margin: auto;
+      padding: 90px 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .eyebrow {
+      font: 10px Arial, sans-serif;
+      letter-spacing: 5px;
+      color: #c9ad79;
+      margin-bottom: 28px;
+    }
+
+    h1 {
+      font-size: clamp(48px, 11vw, 96px);
+      font-weight: normal;
+      letter-spacing: 4px;
+    }
+
+    .subtitle {
+      margin-top: 18px;
+      color: #aab0bd;
+      font-size: 15px;
+      letter-spacing: 2px;
+    }
+
+    .hero-star {
+      margin-top: 65px;
+      color: #d9c49a;
+      font: 11px Arial, sans-serif;
+      letter-spacing: 4px;
+    }
+
+    .hero-dedication {
+      margin-top: 18px;
+      font-size: 25px;
+      font-style: italic;
+    }
+
+    .ornament {
+      margin-top: 42px;
+      color: #c9ad79;
+      font-size: 27px;
+    }
+
+    .birthday {
+      text-align: center;
+      width: min(700px, 88%);
+      margin: 0 auto 110px;
+      padding: 45px 20px;
+      border-top: 1px solid #ffffff20;
+      border-bottom: 1px solid #ffffff20;
+    }
+
+    .birthday h2 {
+      font-weight: normal;
+      font-size: 27px;
+      color: #e4d1a8;
+    }
+
+    .birthday-date {
+      margin-top: 17px;
+      color: #c9ad79;
+      font: 12px Arial, sans-serif;
+      letter-spacing: 4px;
+    }
+
+    #countdown {
+      margin-top: 28px;
+      font-size: 22px;
+      color: #f3f0e8;
+      letter-spacing: 1px;
+    }
+
+    .countdown-note {
+      margin-top: 12px;
+      font: 12px Arial, sans-serif;
+      color: #929bad;
+    }
+
+    .section {
+      width: min(1050px, 90%);
+      margin: 0 auto 110px;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    .section-heading .eyebrow {
+      margin-bottom: 15px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(26px, 5vw, 36px);
+      font-weight: normal;
+      color: #e7d7b5;
+    }
+
+    .section-heading p {
+      margin-top: 14px;
+      color: #929bad;
+      font: 13px/1.8 Arial, sans-serif;
+    }
+
+    .sky-frame {
+      width: 100%;
+      height: 540px;
+      overflow: hidden;
+      border: 1px solid #ffffff25;
+      border-radius: 12px;
+      background: #101827;
+    }
+
+    .sky-frame iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    .sky-note {
+      text-align: center;
+      margin-top: 17px;
+      color: #929bad;
+      font: 12px/1.8 Arial, sans-serif;
+    }
+
+    a {
+      color: #d9c49a;
+      text-decoration: none;
+    }
+
+    .star-card {
+      width: min(800px, 90%);
+      margin: 0 auto 110px;
+      text-align: center;
+    }
+
+    .star-card h2 {
+      font-size: 34px;
+      font-weight: normal;
+      color: #e4d1a8;
+    }
+
+    .designation {
+      margin-top: 12px;
+      color: #c9ad79;
+      font: 11px Arial, sans-serif;
+      letter-spacing: 3px;
+    }
+
+    .facts {
+      margin-top: 35px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+    }
+
+    .fact {
+      padding: 24px 10px;
+      border: 1px solid #ffffff18;
+      border-radius: 9px;
+      background: #ffffff06;
+    }
+
+    .fact strong {
+      display: block;
+      color: #e4d1a8;
+      font-size: 22px;
+      font-weight: normal;
+    }
+
+    .fact span {
+      display: block;
+      margin-top: 9px;
+      color: #929bad;
+      font: 10px Arial, sans-serif;
+      letter-spacing: 2px;
+    }
+
+    .message {
+      width: min(760px, 88%);
+      margin: 0 auto 110px;
+      padding: 55px 30px;
+      text-align: center;
+      border-top: 1px solid #ffffff20;
+      border-bottom: 1px solid #ffffff20;
+    }
+
+    .message h2 {
+      font-size: 28px;
+      font-weight: normal;
+      color: #e4d1a8;
+      margin-bottom: 35px;
+    }
+
+    .message p {
+      color: #b5bbc7;
+      font-size: 16px;
+      line-height: 2;
+      margin-bottom: 22px;
+    }
+
+    .message .final-message {
+      margin-top: 35px;
+      color: #e4d1a8;
+      font-size: 23px;
+      font-style: italic;
+    }
+
+    .closing {
+      text-align: center;
+      padding: 20px 15px 75px;
+    }
+
+    .closing .symbol {
+      color: #c9ad79;
+      font-size: 28px;
+    }
+
+    .closing p {
+      margin-top: 20px;
+      font-size: 15px;
+      font-style: italic;
+      color: #929bad;
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px 15px;
+      color: #737d90;
+      font: 10px Arial, sans-serif;
+      letter-spacing: 2px;
+      border-top: 1px solid #ffffff12;
+    }
+
+    @media(max-width: 600px) {
+      nav {
+        padding: 21px 0;
+      }
+
+      .hero {
+        min-height: 72vh;
+      }
+
+      .eyebrow {
+        letter-spacing: 3px;
+      }
+
+      .sky-frame {
+        height: 470px;
+      }
+
+      .facts {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .fact {
+        padding: 20px;
+      }
+
+      .message {
+        padding: 42px 18px;
+      }
+
+      .message p {
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="stars"></div>
+
+  <nav>
+    <div class="brand">SAGITTARIUS</div>
+    <div class="nav-label">A CELESTIAL DEDICATION</div>
+  </nav>
+
+  <main>
+
+    <section class="hero">
+
+      <div class="eyebrow">A LITTLE PIECE OF THE UNIVERSE</div>
+
+      <h1>Ascella</h1>
+
+      <div class="subtitle">
+        A star in the constellation Sagittarius
+      </div>
+
+      <div class="hero-star">
+        ZETA SAGITTARII · ζ SGR
+      </div>
+
+      <div class="hero-dedication">
+        For Jessica.
+      </div>
+
+      <div class="ornament">✦</div>
+
+    </section>
+
+    <section class="birthday">
+
+      <div class="eyebrow">A DAY WORTH CELEBRATING</div>
+
+      <h2>December First</h2>
+
+      <div class="birthday-date">
+        HER DAY · EVERY YEAR
+      </div>
+
+      <div id="countdown">A little moment in time...</div>
+
+      <div class="countdown-note">
+        Because some dates deserve their own place in the universe.
+      </div>
+
+    </section>
+
+    <section class="section">
+
+      <div class="section-heading">
+        <div class="eyebrow">LOOK CLOSER</div>
+
+        <h2>Find Your Star</h2>
+
+        <p>
+          A closer journey into the night sky,
+          towards Ascella.
+        </p>
+      </div>
+
+      <div class="sky-frame">
+        <iframe
+          src="https://stellarium-web.org/skysource/Ascella?fov=0.5"
+          title="Explore Ascella in Stellarium"
+          allowfullscreen>
+        </iframe>
+      </div>
+
+      <div class="sky-note">
+        Interactive sky powered by
+        <a href="https://stellarium-web.org/skysource/Ascella?fov=0.5"
+           target="_blank" rel="noopener">
+          Stellarium Web ↗️
+        </a>
+      </div>
+
+    </section>
+
+    <section class="star-card">
+
+      <div class="eyebrow">GET TO KNOW THE STAR</div>
+
+      <h2>Ascella</h2>
+
+      <div class="designation">
+        ζ SAGITTARII · THE ARCHER
+      </div>
+
+      <div class="facts">
+
+        <div class="fact">
+          <strong>88 ly</strong>
+          <span>DISTANCE FROM EARTH</span>
+        </div>
+
+        <div class="fact">
+          <strong>2.6</strong>
+          <span>APPARENT MAGNITUDE</span>
+        </div>
+
+        <div class="fact">
+          <strong>A2</strong>
+          <span>BLUE-WHITE STAR CLASS</span>
+        </div>
+
+      </div>
+
+    </section>
+
+    <section class="message">
+
+      <div class="eyebrow">A THOUGHT FOR YOU</div>
+
+      <h2>Somewhere in the Universe</h2>
+
+      <p>
+        Some stars are not remarkable because they
+        are the brightest. They are remarkable because,
+        once you know where to look, you can find them again.
+      </p>
+
+      <p>
+        Somewhere in Sagittarius, Ascella shines quietly.
+        Its light began travelling towards us long before
+        either of us knew this world.
+      </p>
+
+      <p>
+        Perhaps that is what makes it beautiful.
+        It reminds us that distance does not diminish
+        significance, that quietness is not the absence
+        of strength, and that one need not outshine the
+        entire sky to make a difference in someone's universe.
+      </p>
+
+      <p>
+        May you always have the courage to follow your
+        own direction, the patience to grow at your own
+        pace, and the confidence to never measure your
+        light against someone else's.
+      </p>
+
+      <div class="final-message">
+        Happy Birthday, Jessica.
+      </div>
+
+    </section>
+
+    <section class="closing">
+
+      <div class="symbol">✦</div>
+
+      <p>
+        One star. One constellation. One name.
+      </p>
+
+    </section>
+
+  </main>
+
+  <footer>
+    SAGITTARIUS · ASCELLA · JESSICA
+  </footer>
+
+  <script>
+    function updateCountdown() {
+
+      const now = new Date();
+
+      const birthdayMonth = 11;
+      const birthdayDay = 1;
+
+      let year = now.getFullYear();
+
+      const isBirthday =
+        now.getMonth() === birthdayMonth &&
+        now.getDate() === birthdayDay;
+
+      if (isBirthday) {
+        document.getElementById("countdown").textContent =
+          "Today is your day, Jessica. Happy Birthday!";
+        return;
+      }
+
+      let target = new Date(year, birthdayMonth, birthdayDay);
+
+      if (now > target) {
+        target = new Date(year + 1, birthdayMonth, birthdayDay);
+      }
+
+      const difference = target - now;
+
+      const days = Math.floor(
+        difference / (1000 * 60 * 60 * 24)
+      );
+
+      const hours = Math.floor(
+        (difference / (1000 * 60 * 60)) % 24
+      );
+
+      const minutes = Math.floor(
+        (difference / (1000 * 60)) % 60
+      );
+
+      document.getElementById("countdown").textContent =
+        days + " days · " +
+        hours + " hours · " +
+        minutes + " minutes";
+
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 60000);
+  </script>
+
+</body>
+</html>
